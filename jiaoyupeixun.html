@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+      .content-auto {
+        content-visibility:visible;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智农云翼</div>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="shebei.html" class="text-gy-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+<!-- 教育培训 -->
+    <section id="training" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">教育培训</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    为进一步促进乡村农业智慧化、年轻化、专业化发展，我们推行知识入乡、青年下地的理念，帮助乡村培训专业中青年人才。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">集中授课</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        教导设备、农田基础知识、设备操作培训、农业技术培训、安全与法规培训等多种培训内容，首先丰富学员的理论知识。
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-book"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">理论课程</h4>
+                                <p class="text-gray-600 text-sm">农业基础知识、智能设备原理、数据分析基础</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-laptop"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">软件操作</h4>
+                                <p class="text-gray-600 text-sm">数据平台使用、无人机控制软件操作、数据分析工具应用</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-file-text-o"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">安全法规</h4>
+                                <p class="text-gray-600 text-sm">无人机飞行安全、农业生产安全规范、相关法律法规</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden shadow-xl">
+                    <img src="img\edu1.png" alt="集中授课" class="w-full h-auto">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="rounded-xl overflow-hidden shadow-xl order-2 md:order-1">
+                    <img src="img\edu2.png" alt="现场实操" class="w-full h-auto">
+                </div>
+
+                <div class="order-1 md:order-2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">现场实操</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        教室、技术人员带领学员到田地、大棚进行设备实际操练，同时观测室内外环境，丰富地理知识。
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">设备操作</h4>
+                                <p class="text-gray-600 text-sm">无人机实际操作、传感器安装与调试、智能设备维护</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">田间实践</h4>
+                                <p class="text-gray-600 text-sm">农田环境监测、作物生长评估、精准施肥与灌溉</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-bar-chart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">数据分析应用</h4>
+                                <p class="text-gray-600 text-sm">现场数据采集与分析、根据数据制定种植方案</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="chakanpeixunclass.html"
+                    class="inline-block px-8 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    查看培训课程 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>

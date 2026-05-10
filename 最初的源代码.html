@@ -1,0 +1,1036 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智翔农擎 - 智慧农业新引擎</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+      .content-auto {
+        content-visibility:visible;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智翔农擎</div>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="#training" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页/英雄区域 -->
+    <section id="home" class="pt-24 md:pt-0 min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="../img/top.png" alt="智慧农业背景" class="w-full h-full object-cover opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-secondary/70"></div>
+        </div>
+
+        <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white leading-tight text-shadow mb-6">
+                    智慧农业新引擎<br>低空农业一体化
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-2xl">
+                    将低空经济与农业产业发展相结合的现代化综合农业体系，涉及无人机传感、大数据与人工智能分析、物联网系统构建等多个方面，用技术带动农业发展。
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#equipment"
+                        class="px-8 py-3 bg-white text-primary font-medium rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                        了解设备
+                    </a>
+                    <a href="#data"
+                        class="px-8 py-3 bg-transparent border-2 border-white text-white font-medium rounded-lg hover:bg-white/10 transition-all hover:-translate-y-1">
+                        查看数据
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目介绍 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">项目概述</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        本项目涵盖从播种耕种、检测培育、无人化农作物收割、仓储及物流配送等多个方面，将农业发展全过程串联，实现无人入地式种植，提升农业效率的同时促进产业融合发展。
+                    </p>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        响应国家低空经济发展的号召，聚焦于农村农业发展，将技术融入农业，用技术带动农业发展，助力乡村振兴。
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary">
+                                <i class="fa fa-cogs text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">智能设备</h3>
+                                <p class="text-gray-600 text-sm">无人机与智能监测设备</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary">
+                                <i class="fa fa-line-chart text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">数据分析</h3>
+                                <p class="text-gray-600 text-sm">大数据与人工智能分析</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary">
+                                <i class="fa fa-wifi text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">物联网</h3>
+                                <p class="text-gray-600 text-sm">全链路智能监控系统</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-3 rounded-full text-primary">
+                                <i class="fa fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-1">全流程</h3>
+                                <p class="text-gray-600 text-sm">从种植到配送一体化</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden shadow-2xl">
+                    <img src="../img/gaishu.png" alt="智慧农业设备" class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于设备 -->
+    <section id="equipment" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">智能农业设备</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我们提供多种型号的智能农业无人机及配套设备，满足不同农业场景需求，提高农业生产效率。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- A型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="../img/A.png" alt="A型无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">植保无人机</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：5000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：500元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：3年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">适用于小型农田的播种与监测，操作简便，续航时间长。</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>150元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>300元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="../img/B.png" alt="无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">多光谱监测无人机</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：65000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：1000元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：5年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">大型多功能无人机，适用于大规模农田作业，搭载多种传感器。AI病害识别，NDVI实时成像</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>150元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>300元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+
+                <!-- C型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="../img/C.png" alt="C型无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">全自主收割机器人</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：8000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：800元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：3年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">中型专业无人机，厘米级定位，昼夜作业</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>120元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>500元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据页 -->
+    <section id="data" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">智慧农业监测数据</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    通过物联网与无人机监测系统，实时收集并分析农业生产环境数据，为精准农业提供决策支持。
+                </p>
+            </div>
+
+            <!-- 数据大屏 -->
+            <div class="bg-gray-800 rounded-xl p-6 md:p-8 mb-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <h3 class="text-xl font-bold">智慧农业监测可视化大屏</h3>
+                    <div class="text-gray-400 text-sm mt-2 md:mt-0">
+                        <span id="currentDateTime">2023-01-13 14:08:24</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gray-700/50 rounded-lg p-4">
+                        <p class="text-gray-400 text-sm mb-1">二氧化碳浓度</p>
+                        <p class="text-2xl font-bold text-accent">400 ppm</p>
+                    </div>
+                    <div class="bg-gray-700/50 rounded-lg p-4">
+                        <p class="text-gray-400 text-sm mb-1">氧气浓度</p>
+                        <p class="text-2xl font-bold text-accent">20.8 %</p>
+                    </div>
+                    <div class="bg-gray-700/50 rounded-lg p-4">
+                        <p class="text-gray-400 text-sm mb-1">温度</p>
+                        <p class="text-2xl font-bold text-accent">23℃</p>
+                    </div>
+                    <div class="bg-gray-700/50 rounded-lg p-4">
+                        <p class="text-gray-400 text-sm mb-1">湿度</p>
+                        <p class="text-2xl font-bold text-accent">95%</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gray-700/50 rounded-lg p-4 h-64">
+                        <h4 class="text-sm font-medium text-gray-300 mb-3">作物生长趋势</h4>
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div class="bg-gray-700/50 rounded-lg p-4 h-64">
+                        <h4 class="text-sm font-medium text-gray-300 mb-3">环境数据变化</h4>
+                        <canvas id="environmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户设备数据 -->
+            <div class="bg-gray-800 rounded-xl p-6 md:p-8">
+                <h3 class="text-xl font-bold mb-6">用户设备数据</h3>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="bg-gray-700/50 rounded-lg p-5 mb-6">
+                            <h4 class="text-lg font-medium mb-4">设备信息</h4>
+                            <div class="space-y-3">
+                                <p><span class="text-gray-400">设备所有人：</span>XXX</p>
+                                <p><span class="text-gray-400">设备电量：</span>98%</p>
+                                <p><span class="text-gray-400">设备保质期：</span>3年</p>
+                                <p><span class="text-gray-400">设备运行总距离：</span>5KM</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-700/50 rounded-lg p-5">
+                            <h4 class="text-lg font-medium mb-4">设备获得信息</h4>
+                            <div class="space-y-3">
+                                <p><span class="text-gray-400">温度：</span>23℃</p>
+                                <p><span class="text-gray-400">湿度：</span>95%</p>
+                                <p><span class="text-gray-400">作物生长情况：</span>良好</p>
+                                <p><span class="text-gray-400">病虫害情况：</span>无</p>
+                                <p><span class="text-gray-400">今日施肥：</span>尿素</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-700/50 rounded-lg p-5">
+                        <h4 class="text-lg font-medium mb-4">实时监测数据</h4>
+                        <div class="h-64">
+                            <canvas id="realTimeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 农产品 -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">优质农产品</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    通过智慧农业技术培育的优质农产品，绿色健康，品质可靠，从田间直接送到您的手中。
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 小麦 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/grain.png" alt="小麦"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">小麦</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">2800元/吨</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 棉花 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/cotton.png" alt="棉花"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">棉花</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">5元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 糯玉米 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/corn.png" alt="糯玉米"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">糯玉米</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">1.2元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-700 font-medium">2元/根</span>
+                                <span class="text-gray-500 text-sm ml-1">(零售价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 草莓 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/cm.png" alt="草莓"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">草莓</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">11元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-700 font-medium">13元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(零售价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 柑橘 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/orange.png" alt="柑橘"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">柑橘</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">10元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-700 font-medium">12元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(零售价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 西瓜 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-md card-hover border border-gray-100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="../img/xigua.png" alt="西瓜"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">西瓜</h3>
+                        <p class="text-gray-500 text-sm mb-4">产地：XX省XX市</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-primary font-bold">1.5元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(收购价)</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-700 font-medium">1.8元/斤</span>
+                                <span class="text-gray-500 text-sm ml-1">(零售价)</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-2 border border-primary text-primary rounded-lg hover:bg-primary hover:text-white transition-colors">
+                            查看生长环境
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作伙伴 -->
+    <section id="partners" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">合作伙伴</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我们与多家行业领先企业建立了战略合作关系，共同推进智慧农业的发展与应用。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 企业A -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="../img/companyA.png" alt="企业A"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">企业A — 装备制造业</h3>
+                        <p class="text-gray-600 mb-4">
+                            A企业为先进无人机、探测仪等机械装备制造企业。为本公司提供专业无人机设备，共同搭建一体化平台建设；同时提供专业人才对公司职工、农户、乡村中青年进行技术教育培训。
+                        </p>
+                        <a href="#"
+                            class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 企业B -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="../img/companyB.png" alt="企业B"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">企业B — 合作种植场</h3>
+                        <p class="text-gray-600 mb-4">
+                            B企业为XX省政府扶持性大型种植场，涉及近百家农户的田地。为本公司建设、试运营提供了大力支持，帮助项目落地实施。达成合作意向，帮助减轻农户作业压力、增加获利途径，共同推进乡村振兴。
+                        </p>
+                        <a href="#"
+                            class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育培训 -->
+    <section id="training" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">教育培训</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    为进一步促进乡村农业智慧化、年轻化、专业化发展，我们推行知识入乡、青年下地的理念，帮助乡村培训专业中青年人才。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">集中授课</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        教导设备、农田基础知识、设备操作培训、农业技术培训、安全与法规培训等多种培训内容，首先丰富学员的理论知识。
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-book"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">理论课程</h4>
+                                <p class="text-gray-600 text-sm">农业基础知识、智能设备原理、数据分析基础</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-laptop"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">软件操作</h4>
+                                <p class="text-gray-600 text-sm">数据平台使用、无人机控制软件操作、数据分析工具应用</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-file-text-o"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">安全法规</h4>
+                                <p class="text-gray-600 text-sm">无人机飞行安全、农业生产安全规范、相关法律法规</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden shadow-xl">
+                    <img src="../img/edu1.png" alt="集中授课" class="w-full h-auto">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="rounded-xl overflow-hidden shadow-xl order-2 md:order-1">
+                    <img src="../img/edu2.png" alt="现场实操" class="w-full h-auto">
+                </div>
+
+                <div class="order-1 md:order-2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">现场实操</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        教室、技术人员带领学员到田地、大棚进行设备实际操练，同时观测室内外环境，丰富地理知识。
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">设备操作</h4>
+                                <p class="text-gray-600 text-sm">无人机实际操作、传感器安装与调试、智能设备维护</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">田间实践</h4>
+                                <p class="text-gray-600 text-sm">农田环境监测、作物生长评估、精准施肥与灌溉</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="bg-primary/10 p-2 rounded-full text-primary mt-1">
+                                <i class="fa fa-bar-chart"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">数据分析应用</h4>
+                                <p class="text-gray-600 text-sm">现场数据采集与分析、根据数据制定种植方案</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#"
+                    class="inline-block px-8 py-3 bg-primary text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    查看培训课程 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">智翔农擎</h3>
+                    <p class="text-gray-400 mb-6">
+                        智慧农业新引擎，低空农业一体化体系，用技术带动农业发展，助力乡村振兴。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#equipment" class="text-gray-400 hover:text-white transition-colors">关于设备</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-white transition-colors">农产品</a></li>
+                        <li><a href="#partners" class="text-gray-400 hover:text-white transition-colors">合作伙伴</a></li>
+                        <li><a href="#data" class="text-gray-400 hover:text-white transition-colors">数据页</a></li>
+                        <li><a href="#training" class="text-gray-400 hover:text-white transition-colors">教育培训</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-map-marker text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">XX省XX市XX区XX路XX号</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-phone text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">400-XXX-XXXX</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa fa-envelope text-gray-400 mt-1"></i>
+                            <span class="text-gray-400">contact@zhixiangnongqing.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">订阅资讯</h4>
+                    <p class="text-gray-400 mb-4">订阅我们的新闻资讯，了解智慧农业最新动态。</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="您的邮箱地址"
+                                class="px-4 py-2 w-full rounded-l-lg focus:outline-none text-gray-800">
+                            <button type="submit"
+                                class="bg-primary px-4 py-2 rounded-r-lg hover:bg-primary/90 transition-colors">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-gray-500 text-sm">我们尊重您的隐私，不会向第三方分享您的信息。</p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 智翔农擎 版权所有 | 智慧农业新引擎</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop"
+        class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50 hover:bg-primary/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        menuBtn.addEventListener('click', function () {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // 关闭移动菜单（如果打开）
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 返回顶部
+        backToTop.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 更新当前日期时间
+        function updateDateTime() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const dateTimeString = now.toLocaleString('zh-CN', options);
+            document.getElementById('currentDateTime').textContent = dateTimeString;
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // 图表初始化
+        window.addEventListener('load', function () {
+            // 作物生长趋势图表
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                    datasets: [{
+                        label: '作物生长指数',
+                        data: [10, 25, 45, 70, 85, 95],
+                        borderColor: '#8BC34A',
+                        backgroundColor: 'rgba(139, 195, 74, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 环境数据变化图表
+            const envCtx = document.getElementById('environmentChart').getContext('2d');
+            new Chart(envCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['1月', '2月', '3月', '4月', '5月', '6月'],
+                    datasets: [{
+                        label: '平均温度 (℃)',
+                        data: [5, 8, 12, 18, 22, 25],
+                        backgroundColor: 'rgba(139, 195, 74, 0.7)'
+                    }, {
+                        label: '平均湿度 (%)',
+                        data: [60, 65, 70, 75, 85, 90],
+                        backgroundColor: 'rgba(33, 150, 243, 0.7)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 实时监测数据图表
+            const realTimeCtx = document.getElementById('realTimeChart').getContext('2d');
+            new Chart(realTimeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['8:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
+                    datasets: [{
+                        label: '二氧化碳浓度 (ppm)',
+                        data: [380, 410, 450, 430, 400, 390],
+                        borderColor: '#8BC34A',
+                        tension: 0.3
+                    }, {
+                        label: '温度 (℃)',
+                        data: [20, 22, 25, 26, 24, 22],
+                        borderColor: '#FF5722',
+                        tension: 0.3,
+                        yAxisID: 'y1'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: '二氧化碳浓度 (ppm)',
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: '温度 (℃)',
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

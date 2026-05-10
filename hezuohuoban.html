@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+      .content-auto {
+        content-visibility:visible;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智农云翼</div>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="shebei.html" class="text-gy-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+
+    
+    <!-- 合作伙伴 -->
+    <section id="partners" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">合作伙伴</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我们与多家行业领先企业建立了战略合作关系，共同推进智慧农业的发展与应用。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 企业A -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="img\qiyeA.bmp" alt="企业A"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">企业A — 装备制造业</h3>
+                        <p class="text-gray-600 mb-4">
+                            A企业为先进无人机、探测仪等机械装备制造企业。为本公司提供专业无人机设备，共同搭建一体化平台建设；同时提供专业人才对公司职工、农户、乡村中青年进行技术教育培训。
+                        </p>
+                        <a href="https://www.baidu.com/link?url=l28OrmwTT_lARw9xAmCdpK7DRB2g-1NFtPUxq_T3AtS&wd=&eqid=afd5386600001525000000036991f7b5"
+                            class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 企业B -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <img src="img\qiyeB.bmp" alt="企业B"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">企业B — 合作种植场</h3>
+                        <p class="text-gray-600 mb-4">
+                            B企业为XX省政府扶持性大型种植场，涉及近百家农户的田地。为本公司建设、试运营提供了大力支持，帮助项目落地实施。达成合作意向，帮助减轻农户作业压力、增加获利途径，共同推进乡村振兴。
+                        </p>
+                        <a href="zhongzhichang.html"
+                            class="text-primary font-medium hover:text-primary/80 transition-colors inline-flex items-center">
+                            了解更多 <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+</body>
+
+</html>

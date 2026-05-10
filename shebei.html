@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+      .content-auto {
+        content-visibility:visible;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智农云翼</div>
+            </a>
+
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="shebei.html" class="text-gy-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+
+    
+
+    <!-- 关于设备 -->
+    <section id="equipment" class="py-20 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">智能农业设备</h2>
+                <div class="w-20 h-1 bg-primary mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我们提供多种型号的智能农业无人机及配套设备，满足不同农业场景需求，提高农业生产效率。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- A型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <a href="A.html">
+                        <img src="img\A.png" alt="A型无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                        </a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">植保无人机</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：5000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：500元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：3年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">适用于小型农田的播种与监测，操作简便，续航时间长。</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>150元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>300元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+
+                <!-- B型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <a href="B.html">
+                        <img src="img\B.png" alt="无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                        </a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">多光谱监测无人机</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：65000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：1000元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：5年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">大型多功能无人机，适用于大规模农田作业，搭载多种传感器。AI病害识别，NDVI实时成像</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>150元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>300元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+
+                <!-- C型无人机 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="h-56 overflow-hidden">
+                        <a href="C.html">
+                        <img src="img\C.png" alt="C型无人机"
+                            class="w-full h-full object-cover transition-transform hover:scale-110 duration-500">
+                        </a>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">全自主收割机器人</h3>
+                        <div class="mb-4">
+                            <span class="text-primary font-bold text-xl">购买：8000元/台<br></span>
+                            <span class="text-primary font-bold text-xl">租聘：800元/天</span>
+                            <span class="text-gray-500 ml-2">质保期：3年</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">中型专业无人机，厘米级定位，昼夜作业</p>
+                        <div class="mb-4">
+                            <p class="text-gray-700"><span class="font-medium">技术服务费：</span>120元/天</p>
+                            <p class="text-gray-700"><span class="font-medium">网站数据利用费：</span>500元/年</p>
+                        </div>
+                        <button
+                            class="w-full py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            了解详情
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+</body>
+
+</html>

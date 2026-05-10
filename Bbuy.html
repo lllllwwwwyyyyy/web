@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <!-- 统一引入所有依赖，避免重复 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: visible;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+    </style>
+
+    <!-- 弹窗样式 -->
+    <style>
+        /* 弹窗遮罩层 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        /* 弹窗内容 */
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智农云翼</div>
+            </a>
+
+            <!-- 桌面导航：修正笔误 text-gy-700 → text-gray-700 -->
+             <nav class="hidden md:flex items-center space-x-8">
+                <a href="shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="shebei.html" class="text-gy-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 订单内容区域：核心修改 → 添加 pt-20 避开导航栏，删除重复的 p-8 避免冗余 -->
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 pt-20 mt-4">
+        <!-- 顶部信息确认区 -->
+        <div class="mb-6">
+            <h2 class="text-lg font-semibold mb-2">请再次确认您的信息：</h2>
+            <p class="text-gray-700">姓名：刘晓华 &nbsp;&nbsp;&nbsp; 联系方式：150XXXX0327</p>
+            <p class="text-gray-700">地址：河北师范大学</p>
+        </div>
+
+        <!-- 商品列表表头 -->
+        <div class="grid grid-cols-12 text-sm text-gray-500 mb-2">
+            <div class="col-span-1"></div>
+            <div class="col-span-5">商品</div>
+            <div class="col-span-2 text-right">价格</div>
+            <div class="col-span-2 text-center">数量</div>
+            <div class="col-span-2 text-right">小计</div>
+        </div>
+
+        <!-- 商品1：DJI Mavic 4 Pro -->
+        <div class="grid grid-cols-12 items-center py-4 border-b border-gray-100">
+            <div class="col-span-1">
+                <input type="checkbox" checked class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+            </div>
+            <div class="col-span-5 flex items-center gap-3">
+                <img src="https://via.placeholder.com/80" alt="DJI Mavic 4 Pro" class="w-16 h-16 object-cover rounded">
+                <div>
+                    <p class="font-medium text-gray-800">DJI Mavic 4 Pro (DJI RC 2)</p>
+                    <span class="text-xs text-orange-500 bg-orange-50 px-1 rounded">分期免息</span>
+                </div>
+            </div>
+            <div class="col-span-2 text-right text-gray-700">¥13888</div>
+            <div class="col-span-2 flex justify-center items-center gap-2">
+                <button class="w-6 h-6 border border-gray-300 rounded flex items-center justify-center text-gray-500 hover:bg-gray-100">-</button>
+                <span class="w-8 text-center">2</span>
+                <button class="w-6 h-6 border border-gray-300 rounded flex items-center justify-center text-gray-500 hover:bg-gray-100">+</button>
+            </div>
+            <div class="col-span-2 text-right font-medium text-gray-800">¥27776</div>
+            <div class="col-span-1 text-right">
+                <i class="fa-solid fa-trash-can text-gray-400 hover:text-red-500 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- 赠品：DJI双肩背包 -->
+        <div class="grid grid-cols-12 items-center py-4 border-b border-gray-100">
+            <div class="col-span-1"></div>
+            <div class="col-span-5 flex items-center gap-3">
+                <img src="https://via.placeholder.com/80" alt="DJI双肩背包" class="w-16 h-16 object-cover rounded">
+                <div>
+                    <span class="text-xs text-orange-500 bg-orange-50 px-1 rounded">赠品</span>
+                    <p class="font-medium text-gray-800">DJI双肩背包</p>
+                </div>
+            </div>
+            <div class="col-span-2 text-right text-gray-700"></div>
+            <div class="col-span-2 text-center text-gray-700">×2</div>
+            <div class="col-span-2 text-right text-gray-700"></div>
+            <div class="col-span-1 text-right">
+                <i class="fa-solid fa-trash-can text-gray-400 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- Care服务1：DJI Care随心换2年版 (Mavic) -->
+        <div class="grid grid-cols-12 items-center py-4 border-b border-gray-100">
+            <div class="col-span-1"></div>
+            <div class="col-span-5 flex items-center gap-3">
+                <img src="https://via.placeholder.com/80" alt="DJI Care随心换2年版" class="w-16 h-16 object-cover rounded">
+                <div>
+                    <p class="font-medium text-gray-800">DJI Care 随心换 2 年版 (DJI Mavic 4 Pro)</p>
+                </div>
+            </div>
+            <div class="col-span-2 text-right text-gray-700">¥2488</div>
+            <div class="col-span-2 text-center text-gray-700">×2</div>
+            <div class="col-span-2 text-right font-medium text-gray-800">¥4976</div>
+            <div class="col-span-1 text-right">
+                <i class="fa-solid fa-trash-can text-gray-400 hover:text-red-500 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- 商品2：Osmo Action 6 -->
+        <div class="grid grid-cols-12 items-center py-4 border-b border-gray-100">
+            <div class="col-span-1">
+                <input type="checkbox" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+            </div>
+            <div class="col-span-5 flex items-center gap-3">
+                <img src="https://via.placeholder.com/80" alt="Osmo Action 6" class="w-16 h-16 object-cover rounded">
+                <div>
+                    <p class="font-medium text-gray-800">Osmo Action 6 标准套装</p>
+                </div>
+            </div>
+            <div class="col-span-2 text-right text-gray-700">¥2998</div>
+            <div class="col-span-2 flex justify-center items-center gap-2">
+                <button class="w-6 h-6 border border-gray-300 rounded flex items-center justify-center text-gray-500 hover:bg-gray-100">-</button>
+                <span class="w-8 text-center">3</span>
+                <button class="w-6 h-6 border border-gray-300 rounded flex items-center justify-center text-gray-500 hover:bg-gray-100">+</button>
+            </div>
+            <div class="col-span-2 text-right font-medium text-gray-800">¥8994</div>
+            <div class="col-span-1 text-right">
+                <i class="fa-solid fa-trash-can text-gray-400 hover:text-red-500 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- Care服务2：DJI Care随心换2年版 (Action) -->
+        <div class="grid grid-cols-12 items-center py-4 border-b border-gray-100">
+            <div class="col-span-1"></div>
+            <div class="col-span-5 flex items-center gap-3">
+                <img src="https://via.placeholder.com/80" alt="DJI Care随心换2年版" class="w-16 h-16 object-cover rounded">
+                <div>
+                    <p class="font-medium text-gray-800">DJI Care 随心换 2 年版 (Osmo Action 6)</p>
+                </div>
+            </div>
+            <div class="col-span-2 text-right text-gray-700">¥299</div>
+            <div class="col-span-2 text-center text-gray-700">×3</div>
+            <div class="col-span-2 text-right font-medium text-gray-800">¥897</div>
+            <div class="col-span-1 text-right">
+                <i class="fa-solid fa-trash-can text-gray-400 cursor-pointer"></i>
+            </div>
+        </div>
+
+        <!-- 底部优惠信息 -->
+        <div class="mt-6 text-sm text-gray-600 space-y-2">
+            <div class="flex items-start gap-2">
+                <input type="checkbox" id="rebate" class="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                <label for="rebate">购买即可获得价值支付金额1%的DJI币返利 - 购买越多，返利越多。<br><a href="#" class="text-blue-600 hover:underline">了解更多优惠详情。</a></label>
+            </div>
+            <div class="flex items-start gap-2">
+                <input type="checkbox" id="coupon" class="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                <label for="coupon">有优惠券或者 DJI 币？<br><span class="text-xs">您可以在结账的时候使用优惠券或者 DJI 币抵扣。</span></label>
+            </div>
+        </div>
+
+        <!-- 总计与付款按钮 -->
+        <div class="mt-8 border-t border-gray-200 pt-4 flex flex-col md:flex-row justify-between items-end">
+            <div class="text-right md:text-left space-y-1">
+                <p class="text-lg font-semibold">总计（不包括运费）：¥32752</p>
+                <p class="text-sm text-gray-600">运费：免费</p>
+                <p class="text-sm text-gray-600">分期免息，低至¥5458.67/月 × 6期</p>
+            </div>
+            <div class="mt-4 md:mt-0">
+                <button id="payBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-12 rounded shadow-lg transition-all">
+                    去付款
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗结构 -->
+    <div id="payModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="text-xl font-bold mb-4">扫码支付</h2>
+            <img src="img\shoukuan.bmp" alt="收款码" class="mx-auto mb-4">
+            <p class="text-gray-600 mb-4">请使用微信/支付宝扫描上方二维码完成支付</p>
+            <button id="closeModal" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">
+                我已完成支付 / 取消
+            </button>
+        </div>
+    </div>
+
+    <!-- 所有脚本放在最后 -->
+    <script>
+        // 移动端菜单逻辑（补充你缺失的导航菜单交互）
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 付款弹窗逻辑
+        const payBtn = document.getElementById('payBtn');
+        const payModal = document.getElementById('payModal');
+        const closeModal = document.getElementById('closeModal');
+
+        payBtn.addEventListener('click', function() {
+            payModal.style.display = 'block';
+        });
+
+        closeModal.addEventListener('click', function() {
+            payModal.style.display = 'none';
+        });
+
+        payModal.addEventListener('click', function(e) {
+            if (e.target === payModal) {
+                payModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

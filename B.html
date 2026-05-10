@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32', // 主色调：深绿色
+                        secondary: '#1976D2', // 辅助色：蓝色
+                        accent: '#8BC34A', // 强调色：浅绿色
+                        neutral: '#F5F5F5', // 中性色：浅灰
+                        dark: '#1E293B' // 深色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: visible;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+    </style>
+
+    <!-- 付款弹窗样式（完全复用你订单页的样式，不做任何修改） -->
+    <style>
+        /* 弹窗遮罩层 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        /* 弹窗内容（和你订单页完全一致） */
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-2">
+                <div class="text-primary text-3xl font-bold">智农云翼</div>
+            </a>
+
+             <nav class="hidden md:flex items-center space-x-8">
+                <a href="shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="shebei.html" class="text-gy-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#equipment" class="py-2 text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="#partners" class="py-2 text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                <a href="#training" class="py-2 text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 无人机信息+文字内容区域 -->
+    <div class="container mx-auto px-4 pt-24 pb-10">
+        <div class="flex flex-col md:flex-row gap-8">
+            <div class="md:w-1/2">
+                <div class="relative w-full" style="padding-top:100%">
+                    <img src="img\B.png" alt="B型无人机"
+                        class="absolute top-0 left-0 w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="md:w-1/2 flex flex-col gap-6">
+                <div>
+                    <h1 class="text-2xl font-bold">DJI Mavic 4 Pro (DJI RC 2)</h1>
+                    <p class="text-xl text-red-600 mt-2">¥13888</p>
+                </div>
+
+                <div class="space-y-2 text-sm text-gray-600">
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-credit-card text-gray-500 w-5 text-center"></i>
+                        <span>分期免息 低至¥2314.66/月×6期，支持花呗/京东白条分期</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-gift text-gray-500 w-5 text-center"></i>
+                        <span>赠品 DJI双肩背包</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-truck text-gray-500 w-5 text-center"></i>
+                        <span>包邮</span>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-700 space-y-1">
+                    <p>一亿像素 4/3 CMOS 哈苏相机, 6K/60fps HDR视频</p>
+                    <p>双长焦相机 + 360°旋转万象云台</p>
+                    <p>51分钟飞行时间 + 30公里图传</p>
+                </div>
+
+                <!-- ====================== 我修改的地方 1：租赁日期输入框 ====================== -->
+                <div class="space-y-4">
+                    <div class="border border-red-500 rounded p-3 bg-red-50">
+                        <div class="flex justify-between font-bold">
+                            <a href="Bbuy.html" class="block w-full">
+                                <div class="flex justify-between">
+                                    <span class="text-red-600">购买</span>
+                                    <span>——13999元</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="border border-green-500 rounded p-3 bg-green-50">
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <div>
+                                <label class="text-xs block mb-1">开始日期</label>
+                                <input type="date" id="startDate" class="w-full border rounded p-1 text-sm">
+                            </div>
+                            <div>
+                                <label class="text-xs block mb-1">结束日期</label>
+                                <input type="date" id="endDate" class="w-full border rounded p-1 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between font-bold mt-1">
+                            <span class="text-green-600">租赁</span>
+                            <span id="rentTotal">—— 元</span>
+                        </div>
+                        <p class="text-xs mt-2 text-gray-600">（服务结束后根据设备情况确认罚款）</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="service" class="w-4 h-4">
+                        <label for="service">是否需要专业人员服务</label>
+                    </div>
+
+                    <button id="nextBtn" 
+                        class="bg-blue-600 text-white py-2 px-4 rounded w-full mt-2 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors" 
+                        disabled>
+                        下一步
+                    </button>
+                </div>
+                <!-- ======================================================================== -->
+
+            </div>
+        </div>
+
+        <!-- ====================== 我修改的地方 2：信息确认可输入 + 提交按钮 ====================== -->
+        <div class="mt-10 border-2 border-blue-500 border-dashed rounded-lg p-5">
+            <h2 class="text-xl font-bold text-blue-600 mb-4">信息确认</h2>
+            <div class="space-y-3 text-lg">
+                <div class="flex gap-2 items-center">
+                    <span>购买者姓名：</span>
+                    <input id="userName" type="text" class="flex-1 border-b border-gray-300 pb-1 outline-none">
+                </div>
+                <div class="flex gap-2 items-center">
+                    <span>联系方式：</span>
+                    <input id="userPhone" type="text" class="flex-1 border-b border-gray-300 pb-1 outline-none">
+                </div>
+                <div class="flex gap-2 items-center">
+                    <span>地址：</span>
+                    <input id="userAddr" type="text" class="flex-1 border-b border-gray-300 pb-1 outline-none">
+                </div>
+                <button id="submitInfo" class="mt-4 bg-blue-600 text-white py-2 px-6 rounded w-full">
+                    确定提交
+                </button>
+            </div>
+        </div>
+        <!-- ================================================================================= -->
+
+    </div>
+
+    <!-- 1. 专业人员服务声明弹窗 -->
+    <div id="serviceModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white p-6 rounded-lg max-w-md w-full border-2 border-blue-500 shadow-xl">
+            <h2 class="text-xl font-bold text-center mb-4 text-blue-600">专业人员服务声明</h2>
+            <p class="mb-3 text-gray-700">您已选择租赁+专业人员技术服务，鉴于本项服务的技术性及专业性要求，将根据您的使用日期向您收取专业人员工费。</p>
+            <p class="mb-3 text-gray-700 font-medium">本次工作人员每日服务价格为100元，您共选择3天，人工费用共300元。</p>
+            <p class="mb-3 text-gray-700">专业技术服务人员将与设备一同到达您的所在地，本次服务结束后将一同返回本公司。您所需的具体要求及工作地点需与技术人员进行沟通确认。</p>
+            <p class="mb-6 text-gray-700">您将在付款后获得专业技术人员的联系方式。</p>
+            <div class="flex justify-center">
+                <button id="serviceConfirmBtn" class="bg-blue-600 text-white py-2 px-8 rounded font-bold hover:bg-blue-700 transition-colors">
+                    我已确认
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 付款弹窗 -->
+    <div id="payModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="text-xl font-bold mb-4">扫码支付</h2>
+            <img src="img\shoukuan.bmp" alt="收款码" class="mx-auto mb-4">
+            <p class="text-gray-600 mb-4">请使用微信/支付宝扫描上方二维码完成支付</p>
+            <button id="closeModal" class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded">
+                我已完成支付 / 取消
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. 提交成功弹窗 -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 class="text-xl font-bold mb-4 text-green-600">提交成功</h2>
+            <p class="mb-4">您的信息已成功提交，我们将尽快与您联系！</p>
+            <button id="closeSuccess" class="bg-blue-600 text-white px-4 py-2 rounded">确定</button>
+        </div>
+    </div>
+
+    <!-- ====================== 我修改的地方 3：新增所有JS逻辑 ====================== -->
+    <script>
+        // 原有菜单逻辑不动
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // -------------------- 1. 租赁日期计算（你要的功能） --------------------
+        const startDate = document.getElementById('startDate');
+        const endDate = document.getElementById('endDate');
+        const rentTotal = document.getElementById('rentTotal');
+
+        function calcRent() {
+            let s = new Date(startDate.value);
+            let e = new Date(endDate.value);
+            if (!s || !e || e < s) {
+                rentTotal.textContent = "—— 元";
+                return;
+            }
+            let days =(Math.floor((e - s) / (1000 * 60 * 60 * 24))) + 1;
+            let total = days * 100;
+            rentTotal.textContent = "—— " + total + " 元";
+        }
+
+        startDate.addEventListener('change', calcRent);
+        endDate.addEventListener('change', calcRent);
+
+        // -------------------- 2. 原有服务弹窗逻辑 --------------------
+        const serviceCheck = document.getElementById('service');
+        const nextBtn = document.getElementById('nextBtn');
+        const serviceModal = document.getElementById('serviceModal');
+        const serviceConfirmBtn = document.getElementById('serviceConfirmBtn');
+
+        serviceCheck.addEventListener('change', function () {
+            nextBtn.disabled = !this.checked;
+        });
+
+        nextBtn.addEventListener('click', function () {
+            if (serviceCheck.checked) {
+                serviceModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        serviceModal.addEventListener('click', function (e) {
+            if (e.target === serviceModal) {
+                serviceModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // -------------------- 3. 付款弹窗逻辑 --------------------
+        const payModal = document.getElementById('payModal');
+        const closeModal = document.getElementById('closeModal');
+
+        serviceConfirmBtn.addEventListener('click', function () {
+            serviceModal.classList.add('hidden');
+            payModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModal.addEventListener('click', function () {
+            payModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        payModal.addEventListener('click', function (e) {
+            if (e.target === payModal) {
+                payModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // -------------------- 4. 信息提交 + 成功弹窗（你要的功能） --------------------
+        const submitInfo = document.getElementById('submitInfo');
+        const successModal = document.getElementById('successModal');
+        const closeSuccess = document.getElementById('closeSuccess');
+
+        submitInfo.addEventListener('click', function () {
+            let name = document.getElementById('userName').value.trim();
+            let phone = document.getElementById('userPhone').value.trim();
+            let addr = document.getElementById('userAddr').value.trim();
+
+            if (!name || !phone || !addr) {
+                alert('请填写完整信息！');
+                return;
+            }
+
+            // 这里会把信息打印到控制台，你后台可以接收
+            console.log("用户提交信息：", { name, phone, addr });
+
+            // 弹出成功
+            successModal.style.display = 'block';
+        });
+
+        closeSuccess.addEventListener('click', function () {
+            successModal.style.display = 'none';
+        });
+
+        successModal.addEventListener('click', function (e) {
+            if (e.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+    </script>
+    <!-- ====================================================================== -->
+
+</body>
+</html>
