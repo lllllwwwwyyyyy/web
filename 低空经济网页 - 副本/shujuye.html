@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智农云翼—低空农业无人机共享与数据可视化平台</title>
+    <base href="./">
+    <!-- 基础依赖 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+    <!-- Tailwind 扩展配置 (与原风格统一) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#1976D2',
+                        accent: '#8BC34A',
+                        neutral: '#F5F5F5',
+                        dark: '#1E293B',
+                        panel: 'rgba(30, 41, 59, 0.95)',
+                        border: 'rgba(139, 195, 74, 0.3)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility:visible; }
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .card-hover { transition: all 0.3s ease; }
+            .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+            .border-glow { border: 1px solid rgba(139, 195, 74, 0.4); box-shadow: 0 0 10px rgba(139, 195, 74, 0.2); }
+            .bg-panel { background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(4px); }
+            .full-section {
+                min-height: 100vh;
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                padding-top: 80px;
+                padding-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-white bg-gray-900">
+
+<!-- 修好的登录弹窗（输入能看见） -->
+<div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 mx-4">
+        <div class="text-center mb-6">
+            <div class="text-primary text-3xl font-bold mb-2">智农云翼</div>
+            <p class="text-gray-600">请登录后查看数据</p>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">账号</label>
+                <input id="username" type="text" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-black focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" 
+                placeholder="请输入账号">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+                <input id="password" type="password" 
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white text-black focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary" 
+                placeholder="输入密码">
+            </div>
+            <button onclick="login()" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary/90 transition-colors font-medium">登录</button>
+            <p id="loginTip" class="text-red-500 text-sm text-center hidden">账号或密码错误</p>
+        </div>
+    </div>
+</div>
+<!-- 导航栏（你给的新版式，适配原有页面） -->
+<header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="./#" class="flex items-center space-x-2">
+            <div class="text-primary text-3xl font-bold">智农云翼</div>
+        </a>
+
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+                <a href="./shouye.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="./shebei.html" class="text-gray-700 hover:text-primary transition-colors">关于设备</a>
+                <a href="./shujuye.html" class="text-gray-700 hover:text-primary transition-colors">数据页</a>
+                <a href="./hezuohuoban.html" class="text-gray-700 hover:text-primary transition-colors">合作伙伴</a>
+                
+                <a href="./jiaoyupeixun.html" class="text-gray-700 hover:text-primary transition-colors">教育培训</a>
+            </nav>
+
+
+        <!-- 移动端菜单按钮 -->
+        <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+            <i class="fa fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+        <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+            <a href="./#overview" class="py-2 px-2 text-gray-700 hover:text-primary transition-colors">河北省农业总览</a>
+            <a href="./#environment" class="py-2 px-2 text-gray-700 hover:text-primary transition-colors">农田环境监测</a>
+            <a href="./#equipment" class="py-2 px-2 text-gray-700 hover:text-primary transition-colors">无人机与设备数据</a>
+        </div>
+    </div>
+</header>
+
+<!-- ===================== 第1部分：河北省农业总览 ===================== -->
+<!-- 移除 hidden 类，改为长滚动页面，id用于锚点定位 -->
+<section id="overview" class="full-section" style="background-image: url('img/datapicture/zonglan.jpg');">
+    <div class="container mx-auto px-4 pt-10">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold mb-2 text-shadow">河北省农业总览</h2>
+            <div class="w-20 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <!-- 第一行 三块 -->
+        <div class="grid grid-cols-12 gap-6 mb-6">
+            <div class="col-span-12 md:col-span-4 bg-panel border-glow rounded-lg p-4">
+                <h3 class="text-accent font-bold mb-3">全年农作物产量</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between"><span>玉米</span><span>3350 万吨</span></div>
+                    <div class="flex justify-between"><span>小麦</span><span>1500 万吨</span></div>
+                    <div class="flex justify-between"><span>蔬菜</span><span>5500 万吨</span></div>
+                    <div class="flex justify-between"><span>杂粮</span><span>200 万吨</span></div>
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-4 bg-panel border-glow rounded-lg p-4">
+                <h3 class="text-accent font-bold mb-3">高标准农田</h3>
+                <div class="space-y-2">
+                    <div class="flex justify-between"><span>已建成高标准农田</span><span>5400 万亩</span></div>
+                    <div class="flex justify-between"><span>同比</span><span class="text-green-400">+5.2%</span></div>
+                    <div class="flex justify-between"><span>规划高标准农田</span><span>6150 万亩</span></div>
+                    <div class="flex justify-between"><span>同比</span><span class="text-green-400">+8.1%</span></div>
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-4 bg-panel border-glow rounded-lg p-4 h-64">
+                <h3 class="text-accent font-bold mb-3">近五年粮食产量</h3>
+                <div class="h-full">
+                    <canvas id="yieldChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二行 河北特色农产品 + 农业资源分布 (6+6) -->
+        <div class="grid grid-cols-12 gap-6 mb-6">
+            <div class="col-span-12 md:col-span-6 bg-panel border-glow rounded-lg p-4">
+                <h3 class="text-accent font-bold mb-4">河北省农业资源分布</h3>
+                <div class="h-[300px] bg-dark/50 rounded-lg flex items-center justify-center">
+                    <!-- 固定图片 -->
+                    <img src="img\datapicture\nongyefenbu.jpg" alt="河北地图" class="max-h-full rounded-lg opacity-80">
+                </div>
+                <div class="text-sm text-gray-300 mt-2 text-center">
+                    2024粮食总产量：3800 万吨 | 耕地保有量：9800 万亩
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-6 bg-panel border-glow rounded-lg p-4">
+                <h3 class="text-accent font-bold mb-4">河北特色农产品</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center space-x-3">
+                            <img src="img\datapicture\mitao.jpg" alt="深州蜜桃" class="w-12 h-12 rounded-full object-cover border border-accent">
+                            <span class="text-lg">深州蜜桃</span>
+                        </div>
+                        <span>12.5 万吨</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center space-x-3">
+                            <img src="img\datapicture\li.jpg" alt="赵县雪花梨" class="w-12 h-12 rounded-full object-cover border border-accent">
+                            <span class="text-lg">赵县雪花梨</span>
+                        </div>
+                        <span>85 万吨</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2">
+                        <div class="flex items-center space-x-3">
+                            <img src="img\datapicture\zao.jpg" alt="沧州金丝小枣" class="w-12 h-12 rounded-full object-cover border border-accent">
+                            <span class="text-lg">沧州金丝小枣</span>
+                        </div>
+                        <span>60 万吨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第三行 农产品质量安全 -->
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 bg-panel border-glow rounded-lg p-4">
+                <h3 class="text-accent font-bold mb-4 text-center">农产品质量安全</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div><div class="text-2xl font-bold text-accent">99.2%</div><div class="text-sm text-gray-400">农药残留合格率</div></div>
+                    <div><div class="text-2xl font-bold text-secondary">99.5%</div><div class="text-sm text-gray-400">重金属合格率</div></div>
+                    <div><div class="text-2xl font-bold text-yellow-400">99.7%</div><div class="text-sm text-gray-400">微生物合格率</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 第2部分：农田环境监测 ===================== -->
+<section id="environment" class="full-section" style="background-image: url('img/datapicture/huanjingjiance.jpg');">
+    <div class="container mx-auto px-4 pt-10">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold mb-2 text-shadow">农田环境监测</h2>
+            <div class="w-20 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6">
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                <div class="bg-panel border-glow rounded-lg p-4">
+                    <h3 class="text-accent font-bold mb-3">气象动态</h3>
+                    <div class="flex items-center justify-between">
+                        <div><div class="text-2xl font-bold" id="weatherTemp2">25℃</div><div class="text-sm text-gray-300">气温</div></div>
+                        <div class="text-center"><i class="fa fa-sun-o text-4xl text-yellow-400"></i><div class="text-sm">晴天</div></div>
+                        <div><div class="text-2xl font-bold" id="weatherHum2">68%</div><div class="text-sm text-gray-300">湿度</div></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-sm mt-2">
+                        <div>光照：<span id="weatherLight2">8500lux</span></div>
+                        <div>风速：<span id="weatherWind2">2.1m/s</span></div>
+                        <div>降雨量：<span id="weatherRain2">0.5mm</span></div>
+                    </div>
+                </div>
+                <div class="bg-panel border-glow rounded-lg p-4">
+                    <h3 class="text-accent font-bold mb-3 text-center">作物生长指数</h3>
+                    <div class="space-y-2 text-center">
+                        <div class="flex justify-between"><span>叶面积指数(LAI)</span><span id="lai2">3.8</span></div>
+                        <div class="flex justify-between"><span>植被指数(NDVI)</span><span id="ndvi2">0.65</span></div>
+                        <div class="flex justify-between"><span>玉米灌浆完成度</span><span id="filling2">65%</span></div>
+                    </div>
+                </div>
+                <div class="bg-panel border-glow rounded-lg p-4">
+                    <h3 class="text-accent font-bold mb-3">设备状态总览</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span>灌溉系统</span><span class="text-green-400">运行中</span></div>
+                        <div class="flex justify-between"><span>压力</span><span>5.0 bar</span></div>
+                        <div class="flex justify-between"><span>流量</span><span>50L/min</span></div>
+                        <div class="flex justify-between"><span>传感器在线率</span><span class="text-green-400">98.7%</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6">
+                <div class="bg-panel border-glow rounded-lg p-4 h-full">
+                    <div class="relative h-[500px]">
+                        <!-- 固定图片 -->
+                        <img src="img\datapicture\dapeng.jpg" alt="智慧农田" class="w-full h-full object-cover rounded-lg opacity-80">
+                        <div class="absolute top-4 right-4 bg-dark/70 border-glow rounded-lg p-3 max-w-xs">
+                            <h4 class="text-accent font-bold mb-1">一号番茄大棚</h4>
+                            <div class="text-sm space-y-1"><p>空气温度：32℃</p><p>土壤湿度：80%</p><p>预计产量：180kg</p><p>成熟度：20%</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-3 space-y-6">
+                <div class="bg-panel border-glow rounded-lg p-6 flex flex-col items-center justify-center h-48">
+                    <div class="w-28 h-28 rounded-full border-4 border-accent flex items-center justify-center">
+                        <span class="text-3xl font-bold text-accent" id="soilMoisture2">72</span>
+                    </div>
+                    <div class="text-sm text-gray-300 mt-2">墒情指数</div>
+                </div>
+                <div class="bg-panel border-glow rounded-lg p-4">
+                    <h3 class="text-accent font-bold mb-3 text-center">土壤水分核心指标</h3>
+                    <div class="grid grid-cols-2 gap-2 text-center text-sm">
+                        <div><div class="text-xl font-bold text-accent">65%</div><div class="text-xs">田间持水量</div></div>
+                        <div><div class="text-xl font-bold text-accent">68%</div><div class="text-xs">土壤湿度</div></div>
+                        <div><div class="text-xl font-bold text-accent">32%</div><div class="text-xs">凋萎含水量</div></div>
+                        <div><div class="text-xl font-bold text-accent">12%</div><div class="text-xs">凋萎系数</div></div>
+                    </div>
+                </div>
+                <div class="bg-panel border-glow rounded-lg p-4">
+                    <h3 class="text-accent font-bold mb-3 text-center">土壤理化指标</h3>
+                    <div class="space-y-1 text-sm">
+                        <div class="flex justify-between"><span>pH值</span><span id="soilPh2">6.0</span></div>
+                        <div class="flex justify-between"><span>有效磷</span><span>30mg/kg</span></div>
+                        <div class="flex justify-between"><span>全氮含量</span><span>2.2%</span></div>
+                        <div class="flex justify-between"><span>重金属铅</span><span>25mg/kg</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== 第3部分：无人机与设备数据 ===================== -->
+<!-- 保持之前优化过的七块对齐布局，现在作为长滚动的一部分 -->
+<section id="equipment" class="full-section" style="background-image: url('img/datapicture/shebeishuju.jpg');">
+    <div class="container mx-auto px-4 pt-10">
+        <div class="text-center mb-10">
+            <h2 class="text-3xl font-bold mb-2 text-shadow">无人机与设备数据</h2>
+            <div class="w-20 h-1 bg-accent mx-auto"></div>
+        </div>
+
+        <!-- 采用12列网格，左侧3列，中间6列，右侧3列，中间模块拆分为上下两块 -->
+        <div class="grid grid-cols-12 gap-6">
+            <!-- 左侧区域: 三个模块 等高等宽 -->
+            <div class="col-span-12 lg:col-span-3 flex flex-col gap-6">
+                <!-- 模块1: 实时环境监测 -->
+                <div class="bg-panel border-glow rounded-lg p-4 flex-1">
+                    <h3 class="text-accent font-bold mb-3">实时环境监测</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center"><span>实时温度</span><span id="realTemp3" class="text-xl font-bold text-accent">26℃</span></div>
+                        <div class="flex justify-between items-center"><span>土壤湿度</span><span id="realSoilHum3" class="text-xl font-bold text-accent">72%</span></div>
+                        <div class="flex justify-between items-center"><span>空气湿度</span><span id="realAirHum3" class="text-xl font-bold text-accent">58%</span></div>
+                        <div class="flex justify-between items-center"><span>风速</span><span id="realWind3" class="text-xl font-bold text-accent">2.3m/s</span></div>
+                        <div class="flex justify-between items-center"><span>24h降雨量</span><span id="realRain3" class="text-xl font-bold text-accent">0.0mm</span></div>
+                    </div>
+                </div>
+                <!-- 模块2: 近七天光照时长和强度 (图表) 高度与左侧其他模块协调 -->
+                <div class="bg-panel border-glow rounded-lg p-4 h-64">
+                    <h3 class="text-accent font-bold mb-3">近七天光照强度</h3>
+                    <canvas id="lightChart" class="h-full w-full"></canvas>
+                </div>
+                <!-- 模块3: 设备采集信息 -->
+                <div class="bg-panel border-glow rounded-lg p-4 flex-1">
+                    <h3 class="text-accent font-bold mb-3">设备采集信息</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span>二氧化碳浓度</span><span id="co23">412ppm</span></div>
+                        <div class="flex justify-between"><span>氧气浓度</span><span>20.5%</span></div>
+                        <div class="flex justify-between"><span>作物生长</span><span>良好</span></div>
+                        <div class="flex justify-between"><span>病虫害</span><span>无</span></div>
+                        <div class="flex justify-between"><span>今日施肥</span><span>尿素</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间区域: 6列，拆分为上下两块 -->
+            <div class="col-span-12 lg:col-span-6 flex flex-col gap-6">
+                <!-- 上部分：大图+站点卡片 -->
+                <div class="bg-panel border-glow rounded-lg p-0 relative h-80 overflow-hidden">
+                    <img src="img\datapicture\wurenji.jpg" alt="无人机" class="w-full h-full object-cover absolute inset-0">
+                    <div class="absolute inset-0 bg-dark/60"></div>
+                    <!-- 2号监测站点卡片 置于左上 -->
+                    <div class="absolute top-4 left-4 bg-panel border-glow rounded-lg p-3 z-10">
+                        <h4 class="text-accent font-bold mb-1">2号监测站点</h4>
+                        <div class="text-sm space-y-1">
+                            <p>空气温度：<span id="siteTemp3">26.5℃</span></p>
+                            <p>空气湿度：<span id="siteHum3">64%</span></p>
+                            <p>风速：<span id="siteWind3">2.1m/s</span></p>
+                            <p>光照强度：<span id="siteLight3">7820lux</span></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- 下部分：实时监测曲线 -->
+                <div class="bg-panel border-glow rounded-lg p-4 h-48">
+                    <h4 class="text-accent font-bold mb-2">实时监测曲线 (CO₂ / 温度)</h4>
+                    <div class="h-32">
+                        <canvas id="realTimeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧区域: 三个模块 等高等宽 -->
+            <div class="col-span-12 lg:col-span-3 flex flex-col gap-6">
+                <!-- 模块1: 预警管理 -->
+                <div class="bg-panel border-glow rounded-lg p-4 flex-1">
+                    <h3 class="text-accent font-bold mb-3">预警管理</h3>
+                    <div class="grid grid-cols-3 gap-2 text-center mb-4">
+                        <div><div class="text-xl font-bold text-red-400">5</div><div class="text-xs">灾害预警</div></div>
+                        <div><div class="text-xl font-bold text-yellow-400">0</div><div class="text-xs">病虫害预警</div></div>
+                        <div><div class="text-xl font-bold text-blue-400">4</div><div class="text-xs">肥水预警</div></div>
+                    </div>
+                    <div class="text-sm space-y-1">
+                        <p>未来24h累计降雨量：80mm</p>
+                        <p>连续3天土壤含水量低于15%</p>
+                        <p>农田内风蚀严重，建议喷施保水剂</p>
+                    </div>
+                </div>
+                <!-- 模块2: 灌溉情况 -->
+                <div class="bg-panel border-glow rounded-lg p-4 flex-1">
+                    <h3 class="text-accent font-bold mb-3">灌溉情况</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span>本周灌溉</span><span>2 次</span></div>
+                        <div class="flex justify-between"><span>每次灌溉量</span><span>50 m³</span></div>
+                        <div class="flex justify-between"><span>当前流量</span><span>98 m³/h</span></div>
+                        <div class="flex justify-between"><span>管道压力</span><span>3 bar</span></div>
+                    </div>
+                </div>
+                <!-- 模块3: 设备信息 -->
+                <div class="bg-panel border-glow rounded-lg p-4 flex-1">
+                    <h3 class="text-accent font-bold mb-3">设备信息</h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between"><span>设备所有人</span><span>张兴农机</span></div>
+                        <div class="flex justify-between"><span>设备电量</span><span>98%</span></div>
+                        <div class="flex justify-between"><span>保质期</span><span>3年</span></div>
+                        <div class="flex justify-between"><span>运行总距离</span><span>5KM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 回到顶部按钮 -->
+<button id="backToTop" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all z-50 hover:bg-primary/90">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+<script>
+    // 登录验证
+    function login() {
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value.trim();
+        if (u === 'admin' && p === '123456') {
+            document.getElementById('loginModal').style.display = 'none';
+        } else {
+            document.getElementById('loginTip').classList.remove('hidden');
+        }
+    }
+
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('#navbar a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+            // 点击后关闭移动端菜单
+            mobileMenu.classList.add('hidden');
+        });
+    });
+
+    // 回到顶部
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 200) {
+            backToTop.classList.remove('opacity-0','invisible');
+            backToTop.classList.add('opacity-100','visible');
+        } else {
+            backToTop.classList.add('opacity-0','invisible');
+            backToTop.classList.remove('opacity-100','visible');
+        }
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+    // 图表初始化
+    window.addEventListener('load', function () {
+        // 产量图表
+        new Chart(document.getElementById('yieldChart'), {
+            type: 'bar',
+            data: {
+                labels: ['2020','2021','2022','2023','2024'],
+                datasets: [
+                    { label: '小麦(万吨)', data: [1450,1470,1480,1490,1500], backgroundColor: 'rgba(139,195,74,0.7)' },
+                    { label: '玉米(万吨)', data: [3200,3250,3300,3320,3350], backgroundColor: 'rgba(25,118,210,0.7)' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } }, x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } } }, plugins: { legend: { labels: { color: '#ccc' } } } }
+        });
+
+        // 光照图表
+        new Chart(document.getElementById('lightChart'), {
+            type: 'bar',
+            data: { labels: ['08/10','08/11','08/12','08/13','08/14','08/15','08/16'],
+                    datasets: [{ label: '光照强度(kLux)', data: [150,155,160,158,162,159,157], backgroundColor: 'rgba(255,204,0,0.7)' }]},
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } }, x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } } }, plugins: { legend: { labels: { color: '#ccc' } } } }
+        });
+
+        // 实时曲线
+        new Chart(document.getElementById('realTimeChart'), {
+            type: 'line',
+            data: {
+                labels: ['8:00','10:00','12:00','14:00','16:00','18:00'],
+                datasets: [
+                    { label: 'CO₂(ppm)', data: [380,410,450,430,400,390], borderColor: '#8BC34A', tension: 0.3, backgroundColor: 'transparent' },
+                    { label: '温度(℃)', data: [20,22,25,26,24,22], borderColor: '#FF5722', tension: 0.3, yAxisID: 'y1', backgroundColor: 'transparent' }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { position: 'left', title: { display:true, text:'CO₂(ppm)', color:'#ccc' }, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } }, y1: { position: 'right', title: { display:true, text:'温度(℃)', color:'#ccc' }, grid: { drawOnChartArea: false }, ticks: { color: '#ccc' } }, x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#ccc' } } }, plugins: { legend: { labels: { color: '#ccc' } } } }
+        });
+
+        // 启动数据实时刷新（每3秒）
+        setInterval(updateDynamicData, 3000);
+    });
+
+    // 动态更新农田环境监测和无人机设备数据的函数
+    function updateDynamicData() {
+        // ========== 农田环境监测板块数据更新 ==========
+        // 气象动态
+        document.getElementById('weatherTemp2').textContent = getRandomNum(20, 30, 0) + '℃';
+        document.getElementById('weatherHum2').textContent = getRandomNum(50, 85, 0) + '%';
+        document.getElementById('weatherLight2').textContent = getRandomNum(7000, 9000, 0) + 'lux';
+        document.getElementById('weatherWind2').textContent = getRandomNum(1, 5, 1) + 'm/s';
+        document.getElementById('weatherRain2').textContent = getRandomNum(0, 5, 1) + 'mm';
+        
+        // 作物生长指数
+        document.getElementById('lai2').textContent = getRandomNum(3, 5, 1);
+        document.getElementById('ndvi2').textContent = getRandomNum(0.5, 0.8, 2);
+        document.getElementById('filling2').textContent = getRandomNum(50, 80, 0) + '%';
+        
+        // 墒情指数和土壤pH
+        document.getElementById('soilMoisture2').textContent = getRandomNum(60, 85, 0);
+        document.getElementById('soilPh2').textContent = getRandomNum(5.5, 7.5, 1);
+
+        // ========== 无人机与设备数据板块数据更新 ==========
+        // 实时环境监测
+        document.getElementById('realTemp3').textContent = getRandomNum(20, 30, 1) + '℃';
+        document.getElementById('realSoilHum3').textContent = getRandomNum(60, 85, 0) + '%';
+        document.getElementById('realAirHum3').textContent = getRandomNum(50, 80, 0) + '%';
+        document.getElementById('realWind3').textContent = getRandomNum(1, 5, 1) + 'm/s';
+        document.getElementById('realRain3').textContent = getRandomNum(0, 3, 1) + 'mm';
+        
+        // 二氧化碳浓度
+        document.getElementById('co23').textContent = getRandomNum(380, 450, 0) + 'ppm';
+        
+        // 2号监测站点数据
+        document.getElementById('siteTemp3').textContent = getRandomNum(20, 30, 1) + '℃';
+        document.getElementById('siteHum3').textContent = getRandomNum(50, 85, 0) + '%';
+        document.getElementById('siteWind3').textContent = getRandomNum(1, 5, 1) + 'm/s';
+        document.getElementById('siteLight3').textContent = getRandomNum(7000, 9000, 0) + 'lux';
+    }
+
+    // 生成指定范围的随机数（保留指定位数小数）
+    function getRandomNum(min, max, decimalPlaces) {
+        const num = Math.random() * (max - min) + min;
+        return num.toFixed(decimalPlaces);
+    }
+</script>
+</body>
+</html>
